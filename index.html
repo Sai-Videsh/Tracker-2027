@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recomp Tracker — Dec 2026 to Jan 2027</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            notion: {
+              bg: '#FFFFFF',
+              subtle: '#F7F7F5',
+              border: '#E9E9E7',
+              text: '#37352F',
+              muted: '#787774',
+              darkBg: '#191919',
+              darkSubtle: '#202020',
+              darkBorder: '#2F2F2F',
+              darkText: '#D4D4D4',
+              darkMuted: '#9B9A97',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .notion-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      border: 1.5px solid #C3C2BE;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      background-color: transparent;
+    }
+    .dark .notion-checkbox {
+      border-color: #555555;
+    }
+    .notion-checkbox:checked {
+      background-color: #2383E2;
+      border-color: #2383E2;
+    }
+    .notion-checkbox:checked::after {
+      content: '';
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid #FFFFFF;
+      border-bottom: 2px solid #FFFFFF;
+      transform: rotate(-45deg) translate(0.5px, -1px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-notion-bg text-notion-text dark:bg-notion-darkBg dark:text-notion-darkText transition-colors duration-200 antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-notion-bg/95 dark:bg-notion-darkBg/95 backdrop-blur border-b border-notion-border dark:border-notion-darkBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="brandCalendarBtn" type="button" class="text-sm font-semibold text-notion-text dark:text-white tracking-tight truncate hover:opacity-75 transition">
+          Recomp Tracker
+        </button>
+        <span class="text-notion-border dark:text-notion-darkBorder select-none">/</span>
+        <span id="headerBreadcrumb" class="text-sm text-notion-muted dark:text-notion-darkMuted truncate">Calendar (Dec 2026 - Jan 2027)</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="jumpTodayBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-notion-darkSubtle hover:bg-stone-200/60 dark:hover:bg-zinc-800 transition">
+          Jump to Today
+        </button>
+        <button id="themeToggleBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-notion-darkSubtle hover:bg-stone-200/60 dark:hover:bg-zinc-800 transition">
+          Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-20">
+
+    <!-- ================= CALENDAR VIEW ================= -->
+    <section id="calendarView" class="space-y-6">
+      <!-- Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-notion-border dark:border-notion-darkBorder pb-5">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1.5">
+            Monthly Schedule
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-notion-text dark:text-white">
+            Recomp Tracker — Dec 2026 to Jan 2027
+          </h1>
+          <p class="mt-1.5 text-sm text-notion-muted dark:text-notion-darkMuted">
+            Friday, Dec 25, 2026 through Sunday, Jan 31, 2027 · 6 weeks · Daily target: 8,000 - 10,000 steps
+          </p>
+        </div>
+
+        <!-- Month Filter Tabs -->
+        <div class="inline-flex items-center p-1 rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-notion-darkSubtle shrink-0">
+          <button type="button" data-filter="all" class="month-filter-btn px-2.5 py-1 text-xs font-medium rounded transition bg-notion-bg dark:bg-notion-darkBg text-notion-text dark:text-white shadow-sm">
+            All (6 Weeks)
+          </button>
+          <button type="button" data-filter="dec" class="month-filter-btn px-2.5 py-1 text-xs font-medium rounded transition text-notion-muted dark:text-notion-darkMuted hover:text-notion-text dark:hover:text-white">
+            Dec 2026
+          </button>
+          <button type="button" data-filter="jan" class="month-filter-btn px-2.5 py-1 text-xs font-medium rounded transition text-notion-muted dark:text-notion-darkMuted hover:text-notion-text dark:hover:text-white">
+            Jan 2027
+          </button>
+        </div>
+      </div>
+
+      <!-- View Mode Switcher: Calendar vs Quick Sheet -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center p-1 rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-notion-darkSubtle">
+          <button id="tabCalendarGridBtn" type="button" class="px-3 py-1 text-xs font-medium rounded bg-notion-bg dark:bg-notion-darkBg text-notion-text dark:text-white shadow-sm transition">
+            Calendar Grid
+          </button>
+          <button id="tabQuickSheetBtn" type="button" class="px-3 py-1 text-xs font-medium rounded text-notion-muted dark:text-notion-darkMuted hover:text-notion-text dark:hover:text-white transition">
+            Quick Sheet (Excel)
+          </button>
+        </div>
+        <div id="quickSheetActions" class="hidden items-center gap-2">
+          <button id="copySheetTsvBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-notion-darkSubtle hover:bg-stone-200/70 dark:hover:bg-zinc-700 transition">
+            Copy for Excel
+          </button>
+          <button id="exportSheetCsvBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-notion-darkSubtle hover:bg-stone-200/70 dark:hover:bg-zinc-700 transition">
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Summary Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-4 rounded-lg bg-notion-subtle dark:bg-notion-darkSubtle border border-notion-border dark:border-notion-darkBorder">
+          <span class="block text-[11px] font-medium uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">Monthly Workouts Logged</span>
+          <span id="statWorkoutsLogged" class="block mt-1 text-xl font-bold tabular-nums text-notion-text dark:text-white">0 / 38</span>
+        </div>
+        <div class="p-4 rounded-lg bg-notion-subtle dark:bg-notion-darkSubtle border border-notion-border dark:border-notion-darkBorder">
+          <span class="block text-[11px] font-medium uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">Current Streak</span>
+          <span id="statCurrentStreak" class="block mt-1 text-xl font-bold tabular-nums text-notion-text dark:text-white">0 days</span>
+        </div>
+        <div class="p-4 rounded-lg bg-notion-subtle dark:bg-notion-darkSubtle border border-notion-border dark:border-notion-darkBorder">
+          <span class="block text-[11px] font-medium uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">Average Daily Steps</span>
+          <span id="statAvgSteps" class="block mt-1 text-xl font-bold tabular-nums text-notion-text dark:text-white">0</span>
+        </div>
+        <div class="p-4 rounded-lg bg-notion-subtle dark:bg-notion-darkSubtle border border-notion-border dark:border-notion-darkBorder">
+          <span class="block text-[11px] font-medium uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">Diet Compliance</span>
+          <span id="statDietCompliance" class="block mt-1 text-xl font-bold tabular-nums text-blue-600 dark:text-blue-400">0%</span>
+        </div>
+      </div>
+
+      <!-- 7-Column Mon-Sun Calendar Wrapper -->
+      <div class="overflow-x-auto pb-2">
+        <div class="min-w-[820px] space-y-4">
+          <!-- Column Headers -->
+          <div class="grid grid-cols-7 gap-2 px-1">
+            <div class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted text-center py-1">Mon</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted text-center py-1">Tue</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted text-center py-1">Wed</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted text-center py-1">Thu</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted text-center py-1">Fri</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted text-center py-1">Sat</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted text-center py-1">Sun</div>
+          </div>
+
+          <!-- Week Rows Container -->
+          <div id="calendarWeeksContainer" class="space-y-5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Short-Term Excel-Style Sheet -->
+      <div id="quickSheetPanel" class="hidden rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle overflow-hidden">
+        <div class="px-4 py-3 border-b border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-zinc-800/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-notion-text dark:text-white">Short-Term Ledger (Editable Grid)</h2>
+            <p class="text-xs text-notion-muted dark:text-notion-darkMuted">Edits sync directly with each date page in localStorage. Copy for Excel pastes cleanly into sheets.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-xs min-w-[780px]">
+            <thead>
+              <tr class="border-b border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-zinc-800/50 text-left text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+                <th class="px-3 py-2.5">Date</th>
+                <th class="px-3 py-2.5">Day</th>
+                <th class="px-3 py-2.5">Split</th>
+                <th class="px-3 py-2.5">Steps</th>
+                <th class="px-3 py-2.5">Orbitrek (m)</th>
+                <th class="px-3 py-2.5">Weight (kg)</th>
+                <th class="px-3 py-2.5">Logged kcal</th>
+                <th class="px-3 py-2.5">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="quickSheetBody" class="divide-y divide-notion-border dark:divide-notion-darkBorder">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Weekly Waist & Progress Photos Section -->
+      <div class="pt-6 border-t border-notion-border dark:border-notion-darkBorder space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-semibold text-notion-text dark:text-white tracking-tight">
+              Weekly Check-ins: Waist &amp; Progress Photos
+            </h2>
+            <p class="text-xs text-notion-muted dark:text-notion-darkMuted mt-0.5">
+              Track waist circumference and store 3 photos (Front, Back, Side) per week folder. Stored locally in your browser.
+            </p>
+          </div>
+          <span id="waistTrendSummary" class="text-xs font-medium text-notion-muted dark:text-notion-darkMuted tabular-nums">
+            No waist measurements logged yet
+          </span>
+        </div>
+
+        <div id="weeklyCheckinsContainer" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEDICATED DATE PAGE VIEW ================= -->
+    <section id="dayView" class="hidden space-y-8">
+      <!-- Date Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-notion-border dark:border-notion-darkBorder pb-5">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="backToCalendarBtn" type="button" class="text-xs font-medium text-notion-muted dark:text-notion-darkMuted hover:text-notion-text dark:hover:text-white underline underline-offset-4 mr-1">
+              Calendar
+            </button>
+            <span id="dayBadgeLabel" class="text-[11px] font-medium px-2 py-0.5 rounded bg-notion-subtle dark:bg-notion-darkSubtle text-notion-muted dark:text-notion-darkMuted border border-notion-border dark:border-notion-darkBorder">
+              Friday
+            </span>
+            <span id="dayBadgeToday" class="hidden text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/70">
+              Today
+            </span>
+            <span id="dayBadgeSpecial" class="hidden text-[11px] font-medium px-2 py-0.5 rounded bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
+              Special Diet
+            </span>
+          </div>
+          <h1 id="dayPageTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-notion-text dark:text-white">
+            Fri, Dec 25, 2026
+          </h1>
+          <p id="dayPageSubtitle" class="text-sm text-notion-muted dark:text-notion-darkMuted">
+            Pull B (Hypertrophy)
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button id="prevDayBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-notion-border dark:border-notion-darkBorder hover:bg-notion-subtle dark:hover:bg-notion-darkSubtle transition disabled:opacity-40 disabled:cursor-not-allowed">
+            Prev Day
+          </button>
+          <button id="nextDayBtn" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-notion-border dark:border-notion-darkBorder hover:bg-notion-subtle dark:hover:bg-notion-darkSubtle transition disabled:opacity-40 disabled:cursor-not-allowed">
+            Next Day
+          </button>
+          <button id="resetDayBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-md border border-notion-border dark:border-notion-darkBorder text-notion-muted dark:text-notion-darkMuted hover:text-notion-text dark:hover:text-white hover:bg-notion-subtle dark:hover:bg-notion-darkSubtle transition">
+            Reset This Day
+          </button>
+        </div>
+      </div>
+
+      <!-- Daily Metrics Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkSubtle space-y-1.5">
+          <label for="dailyStepsInput" class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+            Daily Steps (target 8,000 - 10,000)
+          </label>
+          <input id="dailyStepsInput" type="number" inputmode="numeric" min="0" step="100" placeholder="e.g. 9500" class="w-full px-3 py-2 text-sm rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+        </div>
+        <div class="p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkSubtle space-y-1.5">
+          <label for="dailyOrbitrekInput" class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+            Orbitrek Minutes
+          </label>
+          <input id="dailyOrbitrekInput" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 15" class="w-full px-3 py-2 text-sm rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+        </div>
+        <div class="p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkSubtle space-y-1.5">
+          <label for="dailyBodyweightInput" class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+            Body Weight (kg, optional)
+          </label>
+          <input id="dailyBodyweightInput" type="number" inputmode="decimal" min="0" step="0.1" placeholder="e.g. 84.0" class="w-full px-3 py-2 text-sm rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+        </div>
+      </div>
+
+      <!-- WORKOUT SECTION -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 class="text-lg font-semibold text-notion-text dark:text-white tracking-tight">Workout Log</h2>
+          <span id="dayWorkoutProgressText" class="text-xs font-medium text-notion-muted dark:text-notion-darkMuted tabular-nums">0 of 0 done (0%)</span>
+        </div>
+        <div class="w-full h-1.5 bg-stone-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+          <div id="dayWorkoutProgressBar" class="h-full bg-blue-600 dark:bg-blue-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div class="rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm min-w-[680px]">
+              <thead>
+                <tr class="border-b border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-zinc-800/40 text-left text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+                  <th class="px-4 py-3 w-[34%]">Exercise</th>
+                  <th class="px-3 py-3 w-[20%]">Target</th>
+                  <th class="px-3 py-3 w-[16%]">Weight (kg)</th>
+                  <th class="px-3 py-3 w-[20%]">Completed (Sets/Reps)</th>
+                  <th class="px-4 py-3 w-[10%] text-center">Done</th>
+                </tr>
+              </thead>
+              <tbody id="dayExerciseTableBody" class="divide-y divide-notion-border dark:divide-notion-darkBorder">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+          <!-- Inline Add Custom Workout Bar -->
+          <div class="border-t border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-zinc-800/30 p-3">
+            <button id="toggleAddWorkoutBtn" type="button" class="text-xs font-medium text-notion-muted dark:text-notion-darkMuted hover:text-notion-text dark:hover:text-white transition px-2 py-1 rounded hover:bg-notion-bg dark:hover:bg-notion-darkBg">
+              + Add Workout
+            </button>
+            <form id="addWorkoutForm" class="hidden mt-2 grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+              <div class="sm:col-span-5">
+                <label for="customExName" class="block text-[10px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1">Exercise Name</label>
+                <input id="customExName" type="text" required placeholder="e.g. Cable Lateral Raises" class="w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="customExTarget" class="block text-[10px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1">Target (Sets x Reps)</label>
+                <input id="customExTarget" type="text" placeholder="e.g. 3x12-15" class="w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="customExWeight" class="block text-[10px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted mb-1">Weight (kg)</label>
+                <input id="customExWeight" type="text" placeholder="Optional" class="w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+              </div>
+              <div class="sm:col-span-2 flex items-center gap-1.5">
+                <button type="submit" class="flex-1 px-3 py-1.5 text-xs font-medium rounded bg-notion-text text-white dark:bg-white dark:text-notion-darkBg hover:opacity-90 transition">
+                  Add
+                </button>
+                <button id="cancelAddWorkoutBtn" type="button" class="px-2 py-1.5 text-xs font-medium rounded border border-notion-border dark:border-notion-darkBorder text-notion-muted hover:text-notion-text dark:hover:text-white transition">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIET SECTION -->
+      <div class="space-y-4 pt-2 border-t border-notion-border dark:border-notion-darkBorder">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-semibold text-notion-text dark:text-white tracking-tight">Daily Diet Checklist</h2>
+            <p class="text-xs text-notion-muted dark:text-notion-darkMuted mt-0.5">Est. maintenance ~2,600 kcal · Target ~2,175 kcal (calibrated daily menu, zero snack padding).</p>
+          </div>
+          <span id="dayDietProgressText" class="text-xs font-medium text-notion-muted dark:text-notion-darkMuted tabular-nums">0 of 0 checked</span>
+        </div>
+
+        <!-- Daily Calorie Summary Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkSubtle">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">Est. Maintenance</span>
+            <span id="calMaintenanceVal" class="block mt-0.5 text-sm font-bold tabular-nums text-notion-text dark:text-white">2,600 kcal</span>
+          </div>
+          <div class="p-3 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkSubtle">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">Target (-425 kcal)</span>
+            <span id="calTargetVal" class="block mt-0.5 text-sm font-bold tabular-nums text-blue-600 dark:text-blue-400">2,175 kcal</span>
+          </div>
+          <div class="p-3 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkSubtle">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">Checked / Logged</span>
+            <span id="calLoggedVal" class="block mt-0.5 text-sm font-bold tabular-nums text-notion-text dark:text-white">0 kcal</span>
+          </div>
+          <div class="p-3 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkSubtle">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">Left vs Target</span>
+            <span id="calRemainingVal" class="block mt-0.5 text-sm font-bold tabular-nums text-notion-text dark:text-white">2,175 kcal</span>
+          </div>
+        </div>
+
+        <div id="dietGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Pre-Workout Card -->
+          <div class="p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle space-y-3 flex flex-col">
+            <div class="flex items-center justify-between border-b border-notion-border dark:border-notion-darkBorder pb-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+                Pre-Workout
+              </h3>
+              <span id="mealTotalPreworkout" class="text-xs font-semibold tabular-nums text-notion-text dark:text-white">0 kcal</span>
+            </div>
+            <div id="dietPreworkoutList" class="space-y-2.5 text-sm"></div>
+            <div class="mt-auto pt-2 border-t border-notion-border/70 dark:border-notion-darkBorder/70">
+              <form data-meal="preworkout" class="add-food-form flex flex-wrap gap-1.5">
+                <input type="text" name="foodName" placeholder="+ Add food/drink" class="flex-1 min-w-[130px] px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+                <input type="number" name="foodGrams" min="0" step="1" placeholder="g / ml" class="w-20 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <input type="number" name="foodKcalPer100" min="0" step="1" placeholder="kcal/100" class="w-24 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <button type="submit" class="px-2.5 py-1.5 text-xs font-medium rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-zinc-800 hover:bg-stone-200/70 dark:hover:bg-zinc-700 transition shrink-0">
+                  Add
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Morning Card -->
+          <div class="p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle space-y-3 flex flex-col">
+            <div class="flex items-center justify-between border-b border-notion-border dark:border-notion-darkBorder pb-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+                Morning
+              </h3>
+              <span id="mealTotalMorning" class="text-xs font-semibold tabular-nums text-notion-text dark:text-white">0 kcal</span>
+            </div>
+            <div id="dietMorningList" class="space-y-2.5 text-sm"></div>
+            <div class="pt-1">
+              <label for="morningMenuNote" class="block text-xs text-notion-muted dark:text-notion-darkMuted mb-1">Morning tiffin choice (dropdown)</label>
+              <select id="morningMenuNote" class="w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+                <option value="">Select morning item...</option>
+                <option value="1 Dosa">1 Dosa</option>
+                <option value="2 Idly">2 Idly</option>
+                <option value="1 Aloo Paratha">1 Aloo Paratha</option>
+                <option value="1 Pesarattu">1 Pesarattu</option>
+                <option value="Upma / Poha (1 bowl)">Upma / Poha (1 bowl)</option>
+              </select>
+            </div>
+            <div class="mt-auto pt-2 border-t border-notion-border/70 dark:border-notion-darkBorder/70">
+              <form data-meal="morning" class="add-food-form flex flex-wrap gap-1.5">
+                <input type="text" name="foodName" placeholder="+ Add food item" class="flex-1 min-w-[130px] px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+                <input type="number" name="foodGrams" min="0" step="1" placeholder="grams" class="w-20 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <input type="number" name="foodKcalPer100" min="0" step="1" placeholder="kcal/100g" class="w-24 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <button type="submit" class="px-2.5 py-1.5 text-xs font-medium rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-zinc-800 hover:bg-stone-200/70 dark:hover:bg-zinc-700 transition shrink-0">
+                  Add
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Afternoon Card -->
+          <div class="p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle space-y-3 flex flex-col">
+            <div class="flex items-center justify-between border-b border-notion-border dark:border-notion-darkBorder pb-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+                Afternoon
+              </h3>
+              <span id="mealTotalAfternoon" class="text-xs font-semibold tabular-nums text-notion-text dark:text-white">0 kcal</span>
+            </div>
+            <div id="dietAfternoonList" class="space-y-2.5 text-sm"></div>
+            <div class="mt-auto pt-2 border-t border-notion-border/70 dark:border-notion-darkBorder/70">
+              <form data-meal="afternoon" class="add-food-form flex flex-wrap gap-1.5">
+                <input type="text" name="foodName" placeholder="+ Add food item" class="flex-1 min-w-[130px] px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+                <input type="number" name="foodGrams" min="0" step="1" placeholder="grams" class="w-20 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <input type="number" name="foodKcalPer100" min="0" step="1" placeholder="kcal/100g" class="w-24 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <button type="submit" class="px-2.5 py-1.5 text-xs font-medium rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-zinc-800 hover:bg-stone-200/70 dark:hover:bg-zinc-700 transition shrink-0">
+                  Add
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Night Card -->
+          <div class="p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle space-y-3 flex flex-col">
+            <div class="flex items-center justify-between border-b border-notion-border dark:border-notion-darkBorder pb-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+                Night
+              </h3>
+              <span id="mealTotalNight" class="text-xs font-semibold tabular-nums text-notion-text dark:text-white">0 kcal</span>
+            </div>
+            <div id="dietNightList" class="space-y-2.5 text-sm"></div>
+            <div class="pt-1">
+              <label for="nightTiffinNote" class="block text-xs text-notion-muted dark:text-notion-darkMuted mb-1">Night tiffin choice (2 Chapatis baseline)</label>
+              <select id="nightTiffinNote" class="w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+                <option value="">Select night tiffin...</option>
+                <option value="2 Chapatis">2 Chapatis</option>
+                <option value="2 Idly">2 Idly</option>
+                <option value="1 Dosa">1 Dosa</option>
+                <option value="Biryani Swap">Biryani Swap</option>
+              </select>
+            </div>
+            <div class="mt-auto pt-2 border-t border-notion-border/70 dark:border-notion-darkBorder/70">
+              <form data-meal="night" class="add-food-form flex flex-wrap gap-1.5">
+                <input type="text" name="foodName" placeholder="+ Add food item" class="flex-1 min-w-[130px] px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+                <input type="number" name="foodGrams" min="0" step="1" placeholder="grams" class="w-20 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <input type="number" name="foodKcalPer100" min="0" step="1" placeholder="kcal/100g" class="w-24 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <button type="submit" class="px-2.5 py-1.5 text-xs font-medium rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-zinc-800 hover:bg-stone-200/70 dark:hover:bg-zinc-700 transition shrink-0">
+                  Add
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Extra / Snack Card -->
+          <div class="md:col-span-2 p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle space-y-3 flex flex-col">
+            <div class="flex items-center justify-between border-b border-notion-border dark:border-notion-darkBorder pb-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+                Extra / Snack
+              </h3>
+              <span id="mealTotalExtra" class="text-xs font-semibold tabular-nums text-notion-text dark:text-white">0 kcal</span>
+            </div>
+            <div id="dietExtraList" class="space-y-2.5 text-sm">
+              <p class="text-xs text-notion-muted dark:text-notion-darkMuted italic">No extra items logged for this date.</p>
+            </div>
+            <div class="mt-auto pt-2 border-t border-notion-border/70 dark:border-notion-darkBorder/70">
+              <form data-meal="extra" class="add-food-form flex flex-wrap gap-1.5">
+                <input type="text" name="foodName" placeholder="+ Add food item" class="flex-1 min-w-[150px] px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+                <input type="number" name="foodGrams" min="0" step="1" placeholder="grams" class="w-24 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <input type="number" name="foodKcalPer100" min="0" step="1" placeholder="kcal/100g" class="w-28 px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+                <button type="submit" class="px-2.5 py-1.5 text-xs font-medium rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle dark:bg-zinc-800 hover:bg-stone-200/70 dark:hover:bg-zinc-700 transition shrink-0">
+                  Add
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Strict Rules Card -->
+          <div class="md:col-span-2 p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle space-y-3">
+            <div class="flex items-center justify-between border-b border-notion-border dark:border-notion-darkBorder pb-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+                Strict Rules
+              </h3>
+              <span id="mealTotalRules" class="text-xs font-semibold tabular-nums text-notion-text dark:text-white">0 kcal</span>
+            </div>
+            <div id="dietRulesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Diet Notes & Session Notes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        <div class="p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle space-y-2">
+          <label for="sessionNotesInput" class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+            Session Notes
+          </label>
+          <textarea id="sessionNotesInput" rows="3" placeholder="Energy level, form cues, next session weight targets..." class="w-full px-3 py-2 text-sm rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 resize-y"></textarea>
+        </div>
+
+        <div class="p-4 rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle space-y-2">
+          <label for="dietNotesInput" class="block text-xs font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+            Daily Diet Notes
+          </label>
+          <textarea id="dietNotesInput" rows="3" placeholder="Cravings, water intake, meal timing, extra notes..." class="w-full px-3 py-2 text-sm rounded-md border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/60 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 resize-y"></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer with Data Management -->
+  <footer class="border-t border-notion-border dark:border-notion-darkBorder py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <p class="text-xs text-notion-muted dark:text-notion-darkMuted">
+        Recomp Tracker — Dec 2026 to Jan 2027 · Stored locally in your browser via localStorage.
+      </p>
+      <button id="clearAllDataBtn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-md border border-notion-border dark:border-notion-darkBorder text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition">
+        Clear All Saved Data
+      </button>
+    </div>
+  </footer>
+
+  <!-- Inline Confirmation Modal (No browser alert/confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[1px] px-4">
+    <div class="w-full max-w-sm rounded-lg bg-white dark:bg-notion-darkSubtle border border-notion-border dark:border-notion-darkBorder shadow-xl p-5">
+      <h3 id="confirmModalTitle" class="text-base font-semibold text-notion-text dark:text-white mb-1.5">Confirm Action</h3>
+      <p id="confirmModalMessage" class="text-sm text-notion-muted dark:text-notion-darkMuted mb-5">This will clear saved entries.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md border border-notion-border dark:border-notion-darkBorder hover:bg-notion-subtle dark:hover:bg-zinc-800 transition">
+          Cancel
+        </button>
+        <button id="confirmActionBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md bg-rose-600 text-white hover:bg-rose-700 transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plain Text Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-3.5 py-2 rounded-md bg-notion-text text-white dark:bg-white dark:text-notion-darkBg text-xs font-medium shadow-md opacity-0 translate-y-2 pointer-events-none transition-all duration-200">
+    Saved
+  </div>
+
+  <script>
+    const WORKOUT_TEMPLATES = {
+      1: {
+        shortSplit: 'Push A',
+        title: 'Push A (Strength)',
+        focus: 'Chest, Shoulders, Triceps',
+        exercises: [
+          { name: 'Barbell/DB Bench', target: '4x5-7' },
+          { name: 'Overhead Press', target: '3x6-8' },
+          { name: 'Incline DB Press', target: '3x8-10' },
+          { name: 'Lateral Raises', target: '4x12-15' },
+          { name: 'Rope Pushdowns', target: '3x10-12' },
+          { name: 'Overhead Tricep Ext', target: '2x12-15' },
+          { name: 'Orbitrek', target: '15 min Zone 2' }
+        ]
+      },
+      2: {
+        shortSplit: 'Pull A',
+        title: 'Pull A (Strength)',
+        focus: 'Back, Rear Delts, Biceps',
+        exercises: [
+          { name: 'Lat Pulldown / Pull-Ups', target: '4x6-8' },
+          { name: 'Barbell or Chest-Supported Row', target: '4x6-8' },
+          { name: 'Single-Arm DB Row', target: '3x8-12' },
+          { name: 'Face Pulls / Rear Delt Flyes', target: '3x15-20' },
+          { name: 'EZ-Bar Curls', target: '3x8-10' },
+          { name: 'Hammer Curls', target: '3x10-12' },
+          { name: 'Orbitrek', target: '15 min Zone 2' }
+        ]
+      },
+      3: {
+        shortSplit: 'Legs',
+        title: 'Legs (Main)',
+        focus: 'Quads, Calves',
+        exercises: [
+          { name: 'Back Squat or Hack Squat', target: '4x5-7' },
+          { name: 'Leg Press', target: '3x10-12' },
+          { name: 'Leg Extensions', target: '3x12-15' },
+          { name: 'Standing Calf Raises', target: '4x10-15' },
+          { name: 'Orbitrek', target: '10-15 min light flush' }
+        ]
+      },
+      4: {
+        shortSplit: 'Push B',
+        title: 'Push B (Hypertrophy)',
+        focus: 'Upper Chest, Delts, Triceps',
+        exercises: [
+          { name: 'Incline DB/Machine Press', target: '3x8-10' },
+          { name: 'Seated DB Shoulder Press', target: '3x8-10' },
+          { name: 'Pec Deck / Cable Fly', target: '3x12-15' },
+          { name: 'Lateral Raises', target: '4x15-20' },
+          { name: 'Tricep Pushdowns', target: '3x12-15' },
+          { name: 'Orbitrek', target: '15 min Zone 2' }
+        ]
+      },
+      5: {
+        shortSplit: 'Pull B',
+        title: 'Pull B (Hypertrophy)',
+        focus: 'Lats, Mid-Back, Arms',
+        exercises: [
+          { name: 'Close-Grip Lat Pulldown', target: '3x8-12' },
+          { name: 'Seated Cable Row', target: '3x10-12' },
+          { name: 'Straight-Arm Pulldown', target: '3x12-15' },
+          { name: 'Rear Delt Flyes', target: '4x15-20' },
+          { name: 'Incline DB Curls', target: '3x10-12' },
+          { name: 'Hammer Curls', target: '3x10-12' },
+          { name: 'Orbitrek', target: '15 min Zone 2' }
+        ]
+      },
+      6: {
+        shortSplit: '1 Leg + 2 Abs + Cardio',
+        title: '1 Leg + 2 Abs + Cardio',
+        focus: 'Hamstrings, Core, Orbitrek',
+        exercises: [
+          { name: 'Romanian Deadlift or Seated Leg Curl', target: '3x8-10' },
+          { name: 'Weighted Crunch Machine', target: '3x10-12 (2-3s eccentric)' },
+          { name: 'Hanging Leg Raises / Cable Crunch', target: '3x12-15' },
+          { name: 'Orbitrek', target: '20-30 min remaining time' }
+        ]
+      },
+      0: {
+        shortSplit: 'Sport',
+        title: 'Sport & Active Recovery',
+        focus: 'Active Recovery',
+        exercises: [
+          { name: 'Active sport session + mobility', target: '1 session' },
+          { name: 'Daily steps', target: '8k-10k steps' }
+        ]
+      }
+    };
+
+    const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    const STORAGE_KEY_DATA = 'recomp_tracker_monthly_v1';
+    const STORAGE_KEY_THEME = 'recomp_tracker_theme_monthly_v1';
+    const STORAGE_KEY_CHECKINS = 'recomp_tracker_checkins_v1';
+
+    function buildDateRange() {
+      const dates = [];
+      const start = new Date(2026, 11, 25);
+      const end = new Date(2027, 0, 31);
+      for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const iso = `${y}-${m}-${day}`;
+        dates.push({
+          iso,
+          year: y,
+          month: d.getMonth(),
+          monthShort: MONTH_SHORT[d.getMonth()],
+          dateNum: d.getDate(),
+          dayOfWeek: d.getDay(),
+          dayName: DAY_NAMES[d.getDay()],
+          dayShort: DAY_SHORT[d.getDay()],
+          label: `${DAY_SHORT[d.getDay()]}, ${MONTH_SHORT[d.getMonth()]} ${d.getDate()}, ${y}`,
+          shortLabel: `${MONTH_SHORT[d.getMonth()]} ${d.getDate()}`
+        });
+      }
+      return dates;
+    }
+
+    const ALL_DATES = buildDateRange();
+    const ALL_DATE_MAP = {};
+    ALL_DATES.forEach(item => { ALL_DATE_MAP[item.iso] = item; });
+
+    function resolveTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const iso = `${y}-${m}-${day}`;
+      return ALL_DATE_MAP[iso] ? iso : '2026-12-26';
+    }
+
+    const TODAY_ISO = resolveTodayIso();
+
+    function buildWeeks() {
+      const weeks = [];
+      let currentWeek = [null, null, null, null, null, null, null];
+      let weekNum = 1;
+
+      ALL_DATES.forEach((dateObj, idx) => {
+        const colIdx = dateObj.dayOfWeek === 0 ? 6 : dateObj.dayOfWeek - 1;
+        currentWeek[colIdx] = dateObj;
+        if (colIdx === 6 || idx === ALL_DATES.length - 1) {
+          weeks.push({ weekNum, slots: currentWeek });
+          weekNum++;
+          currentWeek = [null, null, null, null, null, null, null];
+        }
+      });
+      return weeks;
+    }
+
+    const ALL_WEEKS = buildWeeks();
+
+    let store = {};
+    let weeklyCheckins = {};
+    let activeView = 'calendar';
+    let activeMonthFilter = 'all';
+    let pendingConfirmAction = null;
+
+    const ESTIMATED_MAINTENANCE_KCAL = 2600;
+    const TARGET_DEFICIT_KCAL = 425;
+
+    function getWeekNumberForIso(iso) {
+      const dateObj = ALL_DATE_MAP[iso];
+      if (!dateObj) return 2;
+      const found = ALL_WEEKS.find(w => w.slots.some(s => s && s.iso === iso));
+      return found ? found.weekNum : 2;
+    }
+
+    function getWeek1RampPhase(iso) {
+      const weekNum = getWeekNumberForIso(iso);
+      if (weekNum !== 1) return null;
+      const dateObj = ALL_DATE_MAP[iso];
+      if (!dateObj) return null;
+      if (dateObj.iso <= '2026-12-27') return 1;
+      if (dateObj.iso <= '2026-12-30') return 2;
+      return 3;
+    }
+
+    function getDietSectionsForDay(dow, iso = '') {
+      const rampPhase = iso ? getWeek1RampPhase(iso) : null;
+      const isWeek1Ramp = rampPhase !== null;
+
+      const eggCount = dow === 0
+        ? (isWeek1Ramp ? (rampPhase === 1 ? 3 : 4) : 4)
+        : (isWeek1Ramp ? (rampPhase === 1 ? 3 : rampPhase === 2 ? 4 : 5) : 5);
+      const eggKcal = eggCount * 76;
+
+      const soyaGrams = isWeek1Ramp ? (rampPhase === 1 ? 25 : rampPhase === 2 ? 35 : 45) : 50;
+      const soyaKcal = Math.round(soyaGrams * 3.8);
+
+      const sproutsLabel = isWeek1Ramp
+        ? (rampPhase === 1 ? 'Sprouts (light ramp, ~30-40g)' : rampPhase === 2 ? 'Sprouts (moderate ramp, ~50-60g)' : 'Sprouts (near-full ramp, ~70g)')
+        : 'Sprouts (portioned)';
+      const sproutsKcal = isWeek1Ramp ? (rampPhase === 1 ? 65 : rampPhase === 2 ? 90 : 105) : 110;
+
+      const preworkout = dow === 0
+        ? [{ key: 'p_electrolyte', label: 'Electrolyte / water before sport', kcal: 15, special: false }]
+        : [
+            { key: 'p_coffee', label: '1 Glass Black Coffee (no sugar)', kcal: 10, special: false },
+            { key: 'p_electrolyte', label: 'Electrolyte pre-workout', kcal: 15, special: false }
+          ];
+
+      const morning = dow === 0
+        ? [
+            { key: 'm_egg', label: `${eggCount} Whole Eggs (keep yolk, lighter Sunday AM)`, kcal: eggKcal, special: false },
+            { key: 'm_sprouts', label: sproutsLabel, kcal: sproutsKcal, special: false },
+            { key: 'm_menu', label: '1 Light menu item (skip bread & milk today)', kcal: 190, special: false },
+            { key: 'm_chutney', label: 'Chutney / Sambar (~50-60g cup, moderate oil)', kcal: 70, special: false }
+          ]
+        : [
+            { key: 'm_egg', label: `${eggCount} Whole Eggs (boiled/minimal oil)`, kcal: eggKcal, special: false },
+            { key: 'm_sprouts', label: sproutsLabel, kcal: sproutsKcal, special: false },
+            { key: 'm_milk', label: '1 Glass Milk (250ml, bread removed)', kcal: 180, special: false },
+            { key: 'm_menu', label: '1 Menu item (Dosa / Idly / Aloo Paratha / Pesarattu)', kcal: 230, special: false },
+            { key: 'm_chutney', label: 'Chutney / Sambar (~50-60g cup, moderate oil)', kcal: 70, special: false }
+          ];
+
+      const afternoon = dow === 0
+        ? [
+            { key: 'a_salad', label: 'Salad (cucumber / carrot)', kcal: 50, special: false },
+            { key: 'a_soya', label: `${soyaGrams}g Soya Chunks (dry wt, boiled)`, kcal: soyaKcal, special: true, tag: isWeek1Ramp ? `W1 Ramp P${rampPhase}` : 'Protein Anchor' },
+            { key: 'a_curd', label: '1 Small Bowl Curd (100g, moderate/slightly thick)', kcal: 85, special: false }
+          ]
+        : [
+            { key: 'a_salad', label: 'Salad (cucumber / carrot)', kcal: 50, special: false },
+            { key: 'a_chapati', label: '2 Chapatis (with light ghee/oil)', kcal: 260, special: false },
+            { key: 'a_rice', label: '80-100g Cooked Rice', kcal: 145, special: false },
+            { key: 'a_pappu_curd', label: '1 Cup Pappu / Sambar (~50-60g, mod. oil) + 100g Curd', kcal: 155, special: false }
+          ];
+
+      if (dow === 5) {
+        afternoon.push({ key: 'a_fri_chicken', label: 'Chicken (pieces only, no heavy curry)', kcal: 330, special: true, tag: 'Friday Target' });
+      } else if (dow !== 0) {
+        afternoon.push({ key: 'a_soya', label: `${soyaGrams}g Soya Chunks (dry wt, boiled)`, kcal: soyaKcal, special: true, tag: isWeek1Ramp ? `W1 Ramp P${rampPhase}` : 'Protein Anchor' });
+      }
+
+      if (isWeek1Ramp && dow !== 0 && dow !== 5) {
+        afternoon.push({
+          key: 'a_ramp_chapati',
+          label: '+1 Extra Chapati (Week 1 gut-ramp calorie bridge)',
+          kcal: rampPhase === 1 ? 260 : rampPhase === 2 ? 130 : 0,
+          special: true,
+          tag: 'Ramp Bridge'
+        });
+      }
+
+      const night = [
+        { key: 'n_tiffin', label: 'Night Base: 2 Chapatis (or 2 Idly / 1 Dosa)', kcal: 260, special: false },
+        { key: 'n_accompaniment', label: '1 Cup Pappu / Sambar / Kurma (~50-60g, mod. oil)', kcal: 85, special: false },
+        { key: 'n_fruit', label: '1 Fruit (guava / banana / etc.)', kcal: 110, special: false }
+      ];
+
+      if (dow === 3) {
+        night.push({ key: 'n_wed_chicken', label: 'Chicken (pieces only, no heavy curry)', kcal: 330, special: true, tag: 'Wednesday Target' });
+      }
+      if (dow === 0) {
+        night.push({ key: 'n_sun_biryani', label: 'Sunday Biryani (~180-200g cooked + 3-5 pieces)', kcal: 825, special: true, tag: 'Sunday Target' });
+      }
+      if (dow === 2) {
+        night.push({ key: 'n_tue_biryani', label: 'Outside Tue Biryani (~200-250g rice, heavier oil + 3-4 pieces)', kcal: 825, special: true, tag: 'Optional Swap' });
+      }
+
+      const rules = [
+        { key: 'r_no_sweets', label: 'No sweets (0 kcal)', kcal: 0, strict: true },
+        { key: 'r_no_coke', label: 'No Coke / soft drinks (0 kcal)', kcal: 0, strict: true },
+        { key: 'r_no_icecream', label: 'No ice cream (0 kcal)', kcal: 0, strict: true },
+        { key: 'r_minimal_oil', label: 'Eggs/Soya boiled or minimal oil (0 kcal)', kcal: 0, strict: true }
+      ];
+
+      return { preworkout, morning, afternoon, night, rules };
+    }
+
+    function getSpecialTagForDay(dow) {
+      if (dow === 3) return 'Wed Chicken';
+      if (dow === 5) return 'Fri Chicken';
+      if (dow === 0) return 'Sun Biryani';
+      if (dow === 6) return 'Sat Recomp';
+      if (dow === 2) return 'Opt. Tue Biryani';
+      return '';
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DATA);
+        store = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        store = {};
+      }
+      try {
+        const rawCheckins = localStorage.getItem(STORAGE_KEY_CHECKINS);
+        weeklyCheckins = rawCheckins ? JSON.parse(rawCheckins) : {};
+      } catch (e) {
+        weeklyCheckins = {};
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function saveCheckins() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHECKINS, JSON.stringify(weeklyCheckins));
+      } catch (e) {
+        showToast('Storage full - remove an older photo');
+      }
+    }
+
+    function getWeekCheckin(weekNum) {
+      if (!weeklyCheckins[weekNum]) {
+        weeklyCheckins[weekNum] = {
+          waist: '',
+          waistUnit: 'cm',
+          notes: '',
+          photos: { front: '', back: '', side: '' }
+        };
+      }
+      if (!weeklyCheckins[weekNum].photos) {
+        weeklyCheckins[weekNum].photos = { front: '', back: '', side: '' };
+      }
+      return weeklyCheckins[weekNum];
+    }
+
+    function updateWaistTrendSummary() {
+      const el = document.getElementById('waistTrendSummary');
+      if (!el) return;
+      const logged = ALL_WEEKS
+        .map(w => ({ weekNum: w.weekNum, checkin: getWeekCheckin(w.weekNum) }))
+        .filter(item => item.checkin.waist !== '' && !Number.isNaN(Number(item.checkin.waist)));
+
+      if (logged.length === 0) {
+        el.textContent = 'No waist measurements logged yet';
+        return;
+      }
+      const first = logged[0];
+      const latest = logged[logged.length - 1];
+      if (logged.length === 1) {
+        el.textContent = `W${first.weekNum}: ${Number(first.checkin.waist).toFixed(1)} ${first.checkin.waistUnit}`;
+        return;
+      }
+      const diff = Number(latest.checkin.waist) - Number(first.checkin.waist);
+      const sign = diff > 0 ? '+' : '';
+      el.textContent = `W${first.weekNum} -> W${latest.weekNum}: ${sign}${diff.toFixed(1)} ${latest.checkin.waistUnit}`;
+    }
+
+    function compressImageFile(file, maxWidth = 640, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Read failed'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image decode failed'));
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getDateEntry(iso) {
+      if (!store[iso]) {
+        store[iso] = {
+          exercises: [],
+          customExercises: [],
+          steps: '',
+          orbitrek: '',
+          bodyweight: '',
+          sessionNotes: '',
+          dietNotes: '',
+          morningMenu: '',
+          nightTiffin: '',
+          diet: {},
+          customFoods: { preworkout: [], morning: [], afternoon: [], night: [], extra: [] }
+        };
+      }
+      const entry = store[iso];
+      if (!entry.exercises) entry.exercises = [];
+      if (!entry.customExercises) entry.customExercises = [];
+      if (!entry.diet) entry.diet = {};
+      if (!entry.customFoods) {
+        entry.customFoods = { preworkout: [], morning: [], afternoon: [], night: [], extra: [] };
+      } else {
+        ['preworkout', 'morning', 'afternoon', 'night', 'extra'].forEach(k => {
+          if (!Array.isArray(entry.customFoods[k])) entry.customFoods[k] = [];
+        });
+      }
+      return entry;
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('light', !isDark);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      pendingConfirmAction = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmAction = null;
+    }
+
+    function switchView(target) {
+      activeView = target;
+      const calView = document.getElementById('calendarView');
+      const dayView = document.getElementById('dayView');
+      const breadcrumb = document.getElementById('headerBreadcrumb');
+
+      if (target === 'calendar') {
+        calView.classList.remove('hidden');
+        dayView.classList.add('hidden');
+        breadcrumb.textContent = 'Calendar (Dec 2026 - Jan 2027)';
+        renderCalendarView();
+      } else {
+        calView.classList.add('hidden');
+        dayView.classList.remove('hidden');
+        const dateObj = ALL_DATE_MAP[target];
+        breadcrumb.textContent = dateObj ? dateObj.label : target;
+        renderDayView(target);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getDayStats(iso) {
+      const dateObj = ALL_DATE_MAP[iso];
+      if (!dateObj) return { done: 0, total: 0, dietDone: 0, dietTotal: 0 };
+      const tpl = WORKOUT_TEMPLATES[dateObj.dayOfWeek];
+      const entry = store[iso];
+      const customEx = entry && Array.isArray(entry.customExercises) ? entry.customExercises : [];
+      const total = tpl.exercises.length + customEx.length;
+      let done = 0;
+      if (entry && Array.isArray(entry.exercises)) {
+        tpl.exercises.forEach((_, idx) => {
+          if (entry.exercises[idx] && entry.exercises[idx].done) done++;
+        });
+      }
+      customEx.forEach(c => { if (c && c.done) done++; });
+
+      const dietSections = getDietSectionsForDay(dateObj.dayOfWeek, iso);
+      const baseDietKeys = [
+        ...dietSections.preworkout,
+        ...dietSections.morning,
+        ...dietSections.afternoon,
+        ...dietSections.night,
+        ...dietSections.rules
+      ].map(i => i.key);
+      let dietTotal = baseDietKeys.length;
+      let dietDone = 0;
+      if (entry && entry.diet) {
+        baseDietKeys.forEach(k => { if (entry.diet[k]) dietDone++; });
+      }
+      if (entry && entry.customFoods) {
+        ['preworkout', 'morning', 'afternoon', 'night', 'extra'].forEach(m => {
+          const list = Array.isArray(entry.customFoods[m]) ? entry.customFoods[m] : [];
+          dietTotal += list.length;
+          list.forEach(item => { if (item && item.done) dietDone++; });
+        });
+      }
+      return { done, total, dietDone, dietTotal };
+    }
+
+    function updateCalendarSummaryStats() {
+      let workoutsLogged = 0;
+      let totalSteps = 0;
+      let stepDays = 0;
+      let totalDietDone = 0;
+      let totalDietItems = 0;
+
+      ALL_DATES.forEach(d => {
+        const stats = getDayStats(d.iso);
+        if (stats.done > 0) workoutsLogged++;
+        totalDietDone += stats.dietDone;
+        totalDietItems += stats.dietTotal;
+        const entry = store[d.iso];
+        if (entry && entry.steps !== '' && Number(entry.steps) > 0) {
+          totalSteps += Number(entry.steps);
+          stepDays++;
+        }
+      });
+
+      let streak = 0;
+      const todayIdx = ALL_DATES.findIndex(d => d.iso === TODAY_ISO);
+      for (let i = todayIdx; i >= 0; i--) {
+        const stats = getDayStats(ALL_DATES[i].iso);
+        if (stats.done > 0) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+
+      document.getElementById('statWorkoutsLogged').textContent = `${workoutsLogged} / ${ALL_DATES.length}`;
+      document.getElementById('statCurrentStreak').textContent = `${streak} ${streak === 1 ? 'day' : 'days'}`;
+      document.getElementById('statAvgSteps').textContent = stepDays > 0 ? Math.round(totalSteps / stepDays).toLocaleString() : '0';
+      const compliance = totalDietItems > 0 ? Math.round((totalDietDone / totalDietItems) * 100) : 0;
+      document.getElementById('statDietCompliance').textContent = `${compliance}%`;
+    }
+
+    function renderCalendarView() {
+      updateCalendarSummaryStats();
+      const container = document.getElementById('calendarWeeksContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      ALL_WEEKS.forEach(week => {
+        const visibleSlots = week.slots.filter(slot => {
+          if (!slot) return false;
+          if (activeMonthFilter === 'dec') return slot.month === 11;
+          if (activeMonthFilter === 'jan') return slot.month === 0;
+          return true;
+        });
+        if (visibleSlots.length === 0) return;
+
+        const weekBlock = document.createElement('div');
+        weekBlock.className = 'space-y-1.5';
+
+        const validSlots = week.slots.filter(Boolean);
+        const rangeLabel = `${validSlots[0].shortLabel} - ${validSlots[validSlots.length - 1].shortLabel}`;
+
+        const weekHeader = document.createElement('div');
+        weekHeader.className = 'flex items-center justify-between px-1';
+        weekHeader.innerHTML = `
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">Week ${week.weekNum} · ${rangeLabel}</span>
+        `;
+        weekBlock.appendChild(weekHeader);
+
+        const rowGrid = document.createElement('div');
+        rowGrid.className = 'grid grid-cols-7 gap-2';
+
+        week.slots.forEach(slot => {
+          const cell = document.createElement('div');
+          if (!slot) {
+            cell.className = 'min-h-[112px] rounded-lg border border-dashed border-notion-border/50 dark:border-notion-darkBorder/40 bg-notion-subtle/20 dark:bg-notion-darkSubtle/20';
+            rowGrid.appendChild(cell);
+            return;
+          }
+
+          const isFilteredOut =
+            (activeMonthFilter === 'dec' && slot.month !== 11) ||
+            (activeMonthFilter === 'jan' && slot.month !== 0);
+
+          if (isFilteredOut) {
+            cell.className = 'min-h-[112px] rounded-lg border border-dashed border-notion-border/40 dark:border-notion-darkBorder/30 opacity-35 p-2.5 flex flex-col justify-between';
+            cell.innerHTML = `<span class="text-xs text-notion-muted dark:text-notion-darkMuted tabular-nums">${slot.shortLabel}</span>`;
+            rowGrid.appendChild(cell);
+            return;
+          }
+
+          const tpl = WORKOUT_TEMPLATES[slot.dayOfWeek];
+          const stats = getDayStats(slot.iso);
+          const pct = stats.total > 0 ? Math.round((stats.done / stats.total) * 100) : 0;
+          const isToday = slot.iso === TODAY_ISO;
+          const specialTag = getSpecialTagForDay(slot.dayOfWeek);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full h-full min-h-[112px] text-left p-2.5 rounded-lg border transition flex flex-col justify-between gap-2 ${
+            isToday
+              ? 'border-blue-500 dark:border-blue-500 bg-blue-50/40 dark:bg-blue-950/20 ring-1 ring-blue-500/30'
+              : 'border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle hover:border-stone-400 dark:hover:border-zinc-500'
+          }`;
+
+          btn.innerHTML = `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-semibold tabular-nums ${isToday ? 'text-blue-700 dark:text-blue-300' : 'text-notion-text dark:text-white'}">${slot.shortLabel}</span>
+                ${isToday ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-600 text-white">Today</span>' : ''}
+              </div>
+              <div class="text-xs font-medium text-notion-text dark:text-notion-darkText leading-snug">${tpl.shortSplit}</div>
+              ${specialTag ? `<span class="inline-block text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60">${specialTag}</span>` : ''}
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[10px] text-notion-muted dark:text-notion-darkMuted tabular-nums">
+                <span>${stats.done}/${stats.total} ex</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="w-full h-1 bg-stone-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+                <div class="h-full bg-blue-600 dark:bg-blue-500 rounded-full transition-all duration-300" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          `;
+          btn.addEventListener('click', () => switchView(slot.iso));
+          cell.appendChild(btn);
+          rowGrid.appendChild(cell);
+        });
+
+        weekBlock.appendChild(rowGrid);
+        container.appendChild(weekBlock);
+      });
+
+      renderWeeklyCheckins();
+      renderQuickSheet();
+    }
+
+    function getDayLoggedKcal(iso) {
+      const dateObj = ALL_DATE_MAP[iso];
+      if (!dateObj) return 0;
+      const entry = store[iso];
+      if (!entry) return 0;
+      const dietSections = getDietSectionsForDay(dateObj.dayOfWeek, iso);
+      let total = 0;
+      ['preworkout', 'morning', 'afternoon', 'night', 'rules'].forEach(mealKey => {
+        (dietSections[mealKey] || []).forEach(item => {
+          if (entry.diet && entry.diet[item.key] && item.kcal) total += Number(item.kcal) || 0;
+        });
+      });
+      if (entry.customFoods) {
+        ['preworkout', 'morning', 'afternoon', 'night', 'extra'].forEach(mealKey => {
+          (entry.customFoods[mealKey] || []).forEach(food => {
+            if (food && food.done) {
+              const grams = Number(food.grams) || 0;
+              const kcalPer100 = Number(food.kcalPer100) || 0;
+              total += grams > 0 && kcalPer100 > 0 ? Math.round((grams * kcalPer100) / 100) : (Number(food.kcal) || 0);
+            }
+          });
+        });
+      }
+      return total;
+    }
+
+    function buildSheetRows() {
+      return ALL_DATES.map(d => {
+        const entry = getDateEntry(d.iso);
+        const tpl = WORKOUT_TEMPLATES[d.dayOfWeek];
+        return {
+          iso: d.iso,
+          day: d.dayShort,
+          split: tpl.shortSplit,
+          steps: entry.steps || '',
+          orbitrek: entry.orbitrek || '',
+          weight: entry.bodyweight || '',
+          kcal: getDayLoggedKcal(d.iso),
+          notes: (entry.dietNotes || entry.sessionNotes || '').replace(/\r?\n/g, ' ')
+        };
+      });
+    }
+
+    function renderQuickSheet() {
+      const tbody = document.getElementById('quickSheetBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      buildSheetRows().forEach(row => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-notion-subtle/50 dark:hover:bg-zinc-800/30';
+        tr.innerHTML = `
+          <td class="px-3 py-2 font-medium tabular-nums whitespace-nowrap">
+            <button type="button" class="text-blue-600 dark:text-blue-400 hover:underline">${row.iso}</button>
+          </td>
+          <td class="px-3 py-2 text-notion-muted dark:text-notion-darkMuted whitespace-nowrap">${row.day}</td>
+          <td class="px-3 py-2 whitespace-nowrap">${row.split}</td>
+          <td class="px-3 py-2"><input type="number" min="0" step="100" value="${row.steps}" placeholder="0" class="qs-steps w-24 px-2 py-1 rounded border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg tabular-nums" /></td>
+          <td class="px-3 py-2"><input type="number" min="0" step="1" value="${row.orbitrek}" placeholder="0" class="qs-orbitrek w-20 px-2 py-1 rounded border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg tabular-nums" /></td>
+          <td class="px-3 py-2"><input type="number" min="0" step="0.1" value="${row.weight}" placeholder="-" class="qs-weight w-20 px-2 py-1 rounded border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg tabular-nums" /></td>
+          <td class="px-3 py-2 font-medium tabular-nums whitespace-nowrap">${row.kcal.toLocaleString()} kcal</td>
+          <td class="px-3 py-2"><input type="text" value="${String(row.notes).replace(/"/g, '&quot;')}" placeholder="Short note..." class="qs-notes w-48 px-2 py-1 rounded border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg" /></td>
+        `;
+
+        tr.querySelector('button').addEventListener('click', () => switchView(row.iso));
+        const entry = getDateEntry(row.iso);
+        tr.querySelector('.qs-steps').addEventListener('input', (e) => { entry.steps = e.target.value; saveStore(); updateCalendarSummaryStats(); });
+        tr.querySelector('.qs-orbitrek').addEventListener('input', (e) => { entry.orbitrek = e.target.value; saveStore(); });
+        tr.querySelector('.qs-weight').addEventListener('input', (e) => { entry.bodyweight = e.target.value; saveStore(); });
+        tr.querySelector('.qs-notes').addEventListener('input', (e) => { entry.dietNotes = e.target.value; saveStore(); });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setCalendarSubView(mode) {
+      const gridWrap = document.getElementById('calendarWeeksContainer')?.parentElement?.parentElement;
+      const sheetPanel = document.getElementById('quickSheetPanel');
+      const actions = document.getElementById('quickSheetActions');
+      const gridBtn = document.getElementById('tabCalendarGridBtn');
+      const sheetBtn = document.getElementById('tabQuickSheetBtn');
+
+      const isSheet = mode === 'sheet';
+      if (gridWrap) gridWrap.classList.toggle('hidden', isSheet);
+      if (sheetPanel) sheetPanel.classList.toggle('hidden', !isSheet);
+      if (actions) {
+        actions.classList.toggle('hidden', !isSheet);
+        actions.classList.toggle('flex', isSheet);
+      }
+
+      gridBtn.className = isSheet
+        ? 'px-3 py-1 text-xs font-medium rounded text-notion-muted dark:text-notion-darkMuted hover:text-notion-text dark:hover:text-white transition'
+        : 'px-3 py-1 text-xs font-medium rounded bg-notion-bg dark:bg-notion-darkBg text-notion-text dark:text-white shadow-sm transition';
+      sheetBtn.className = isSheet
+        ? 'px-3 py-1 text-xs font-medium rounded bg-notion-bg dark:bg-notion-darkBg text-notion-text dark:text-white shadow-sm transition'
+        : 'px-3 py-1 text-xs font-medium rounded text-notion-muted dark:text-notion-darkMuted hover:text-notion-text dark:hover:text-white transition';
+
+      if (isSheet) renderQuickSheet();
+    }
+
+    function renderDietSection(containerId, items, iso, mealKey) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+      const entry = getDateEntry(iso);
+      const customList = mealKey && entry.customFoods[mealKey] ? entry.customFoods[mealKey] : [];
+
+      if (items.length === 0 && customList.length === 0) {
+        container.innerHTML = '<p class="text-xs text-notion-muted dark:text-notion-darkMuted italic">No extra items logged for this date.</p>';
+        return;
+      }
+
+      items.forEach(item => {
+        const checked = Boolean(entry.diet[item.key]);
+        const row = document.createElement('label');
+        row.className = 'flex items-start gap-2.5 cursor-pointer select-none';
+        row.innerHTML = `
+          <input type="checkbox" class="notion-checkbox mt-0.5" ${checked ? 'checked' : ''} />
+          <span class="flex-1 text-sm ${checked ? 'line-through text-notion-muted dark:text-notion-darkMuted' : 'text-notion-text dark:text-notion-darkText'}">
+            ${item.label} <span class="text-xs text-notion-muted dark:text-notion-darkMuted tabular-nums">— ${item.kcal} kcal</span>
+            ${item.tag ? `<span class="ml-1.5 inline-block text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 align-middle">${item.tag}</span>` : ''}
+          </span>
+        `;
+        const cb = row.querySelector('input');
+        const textSpan = row.querySelector('span');
+        cb.addEventListener('change', (e) => {
+          entry.diet[item.key] = e.target.checked;
+          saveStore();
+          if (e.target.checked) {
+            textSpan.classList.add('line-through', 'text-notion-muted', 'dark:text-notion-darkMuted');
+            textSpan.classList.remove('text-notion-text', 'dark:text-notion-darkText');
+          } else {
+            textSpan.classList.remove('line-through', 'text-notion-muted', 'dark:text-notion-darkMuted');
+            textSpan.classList.add('text-notion-text', 'dark:text-notion-darkText');
+          }
+          updateDayDietProgress(iso);
+        });
+        container.appendChild(row);
+      });
+
+      customList.forEach((food, fIdx) => {
+        const grams = Number(food.grams) || 0;
+        const kcalPer100 = Number(food.kcalPer100) || 0;
+        const computedKcal = grams > 0 && kcalPer100 > 0 ? Math.round((grams * kcalPer100) / 100) : (Number(food.kcal) || 0);
+        const metaParts = [];
+        if (grams > 0) metaParts.push(`${grams}g`);
+        if (computedKcal > 0) metaParts.push(`${computedKcal} kcal`);
+        const metaText = metaParts.length > 0 ? ` (${metaParts.join(' · ')})` : '';
+
+        const row = document.createElement('div');
+        row.className = 'flex items-start justify-between gap-2';
+        row.innerHTML = `
+          <label class="flex items-start gap-2.5 cursor-pointer select-none flex-1 min-w-0">
+            <input type="checkbox" class="notion-checkbox mt-0.5" ${food.done ? 'checked' : ''} />
+            <span class="flex-1 text-sm break-words ${food.done ? 'line-through text-notion-muted dark:text-notion-darkMuted' : 'text-notion-text dark:text-notion-darkText'}">
+              ${String(food.name || '').replace(/</g, '&lt;')}${metaText ? ` <span class="text-xs text-notion-muted dark:text-notion-darkMuted tabular-nums">${metaText}</span>` : ''}
+            </span>
+          </label>
+          <button type="button" class="text-[10px] font-medium px-1.5 py-0.5 rounded border border-notion-border dark:border-notion-darkBorder text-notion-muted hover:text-rose-600 dark:hover:text-rose-400 transition shrink-0">
+            Remove
+          </button>
+        `;
+        const cb = row.querySelector('input');
+        const textSpan = row.querySelector('span');
+        cb.addEventListener('change', (e) => {
+          food.done = e.target.checked;
+          saveStore();
+          if (e.target.checked) {
+            textSpan.classList.add('line-through', 'text-notion-muted', 'dark:text-notion-darkMuted');
+            textSpan.classList.remove('text-notion-text', 'dark:text-notion-darkText');
+          } else {
+            textSpan.classList.remove('line-through', 'text-notion-muted', 'dark:text-notion-darkMuted');
+            textSpan.classList.add('text-notion-text', 'dark:text-notion-darkText');
+          }
+          updateDayDietProgress(iso);
+        });
+        row.querySelector('button').addEventListener('click', () => {
+          entry.customFoods[mealKey].splice(fIdx, 1);
+          saveStore();
+          const dateObj = ALL_DATE_MAP[iso];
+          const dietSections = getDietSectionsForDay(dateObj.dayOfWeek, iso);
+          const baseItems = mealKey === 'extra' ? [] : dietSections[mealKey];
+          renderDietSection(containerId, baseItems, iso, mealKey);
+          updateDayDietProgress(iso);
+          showToast('Food item removed');
+        });
+        container.appendChild(row);
+      });
+    }
+
+    function updateDayWorkoutProgress(iso) {
+      const stats = getDayStats(iso);
+      const pct = stats.total > 0 ? Math.round((stats.done / stats.total) * 100) : 0;
+      const textEl = document.getElementById('dayWorkoutProgressText');
+      const barEl = document.getElementById('dayWorkoutProgressBar');
+      if (textEl) textEl.textContent = `${stats.done} of ${stats.total} done (${pct}%)`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function updateDayDietProgress(iso) {
+      const stats = getDayStats(iso);
+      const textEl = document.getElementById('dayDietProgressText');
+      if (textEl) textEl.textContent = `${stats.dietDone} of ${stats.dietTotal} checked`;
+
+      const dateObj = ALL_DATE_MAP[iso];
+      if (!dateObj) return;
+      const entry = getDateEntry(iso);
+      const dietSections = getDietSectionsForDay(dateObj.dayOfWeek, iso);
+
+      const sumMeal = (mealKey, badgeId) => {
+        let total = 0;
+        const baseList = mealKey === 'extra' ? [] : (dietSections[mealKey] || []);
+        baseList.forEach(item => {
+          if (entry.diet[item.key] && item.kcal) total += Number(item.kcal) || 0;
+        });
+        const customList = (entry.customFoods && entry.customFoods[mealKey]) || [];
+        customList.forEach(food => {
+          if (food && food.done) {
+            const grams = Number(food.grams) || 0;
+            const kcalPer100 = Number(food.kcalPer100) || 0;
+            const computed = grams > 0 && kcalPer100 > 0 ? Math.round((grams * kcalPer100) / 100) : (Number(food.kcal) || 0);
+            total += computed;
+          }
+        });
+        const el = document.getElementById(badgeId);
+        if (el) el.textContent = `${total.toLocaleString()} kcal`;
+        return total;
+      };
+
+      const preKcal = sumMeal('preworkout', 'mealTotalPreworkout');
+      const mornKcal = sumMeal('morning', 'mealTotalMorning');
+      const aftKcal = sumMeal('afternoon', 'mealTotalAfternoon');
+      const nightKcal = sumMeal('night', 'mealTotalNight');
+      const extraKcal = sumMeal('extra', 'mealTotalExtra');
+
+      let rulesKcal = 0;
+      (dietSections.rules || []).forEach(item => {
+        if (entry.diet[item.key] && item.kcal) rulesKcal += Number(item.kcal) || 0;
+      });
+      const rulesEl = document.getElementById('mealTotalRules');
+      if (rulesEl) rulesEl.textContent = `${rulesKcal.toLocaleString()} kcal`;
+
+      const loggedKcal = preKcal + mornKcal + aftKcal + nightKcal + extraKcal + rulesKcal;
+      const targetKcal = ESTIMATED_MAINTENANCE_KCAL - TARGET_DEFICIT_KCAL;
+      const diff = targetKcal - loggedKcal;
+
+      const maintEl = document.getElementById('calMaintenanceVal');
+      const targetEl = document.getElementById('calTargetVal');
+      const loggedEl = document.getElementById('calLoggedVal');
+      const remEl = document.getElementById('calRemainingVal');
+
+      if (maintEl) maintEl.textContent = `${ESTIMATED_MAINTENANCE_KCAL.toLocaleString()} kcal`;
+      if (targetEl) targetEl.textContent = `${targetKcal.toLocaleString()} kcal`;
+      if (loggedEl) loggedEl.textContent = `${loggedKcal.toLocaleString()} kcal`;
+      if (remEl) {
+        if (diff >= 0) {
+          remEl.textContent = `${diff.toLocaleString()} kcal left`;
+          remEl.className = 'block mt-0.5 text-sm font-bold tabular-nums text-emerald-600 dark:text-emerald-400';
+        } else {
+          remEl.textContent = `${Math.abs(diff).toLocaleString()} kcal over`;
+          remEl.className = 'block mt-0.5 text-sm font-bold tabular-nums text-amber-600 dark:text-amber-400';
+        }
+      }
+    }
+
+    function renderWeeklyCheckins() {
+      const container = document.getElementById('weeklyCheckinsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      updateWaistTrendSummary();
+
+      ALL_WEEKS.forEach(week => {
+        const validSlots = week.slots.filter(Boolean);
+        const rangeLabel = `${validSlots[0].shortLabel} - ${validSlots[validSlots.length - 1].shortLabel}`;
+        const checkin = getWeekCheckin(week.weekNum);
+        const photoCount = ['front', 'back', 'side'].filter(k => Boolean(checkin.photos[k])).length;
+
+        const details = document.createElement('details');
+        details.className = 'rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle overflow-hidden group';
+        if (week.weekNum === 1) details.open = true;
+
+        const summary = document.createElement('summary');
+        summary.className = 'cursor-pointer list-none px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-notion-subtle/60 dark:bg-zinc-800/30 hover:bg-notion-subtle dark:hover:bg-zinc-800/50 transition select-none';
+        summary.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="text-sm font-semibold text-notion-text dark:text-white">Week ${week.weekNum} Folder</span>
+            <span class="text-xs text-notion-muted dark:text-notion-darkMuted">${rangeLabel}</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs tabular-nums">
+            <span class="px-2 py-0.5 rounded border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg text-notion-text dark:text-notion-darkText">
+              Waist: ${checkin.waist ? `${checkin.waist} ${checkin.waistUnit}` : 'Not logged'}
+            </span>
+            <span class="px-2 py-0.5 rounded border border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkBg text-notion-muted dark:text-notion-darkMuted">
+              Photos: ${photoCount}/3
+            </span>
+          </div>
+        `;
+        details.appendChild(summary);
+
+        const body = document.createElement('div');
+        body.className = 'p-4 space-y-4 border-t border-notion-border dark:border-notion-darkBorder';
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'grid grid-cols-1 sm:grid-cols-12 gap-3';
+        metaRow.innerHTML = `
+          <div class="sm:col-span-4 space-y-1">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+              Waist Circumference
+            </label>
+            <div class="flex gap-1.5">
+              <input type="number" step="0.1" min="0" value="${String(checkin.waist || '').replace(/"/g, '&quot;')}" placeholder="e.g. 92.5" class="waist-input flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+              <select class="waist-unit px-2 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none">
+                <option value="cm" ${checkin.waistUnit === 'cm' ? 'selected' : ''}>cm</option>
+                <option value="in" ${checkin.waistUnit === 'in' ? 'selected' : ''}>in</option>
+              </select>
+            </div>
+          </div>
+          <div class="sm:col-span-8 space-y-1">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-notion-muted dark:text-notion-darkMuted">
+              Weekly Check-in Notes
+            </label>
+            <input type="text" value="${String(checkin.notes || '').replace(/"/g, '&quot;')}" placeholder="Morning fasted waist, lighting, recovery..." class="waist-notes w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+          </div>
+        `;
+        body.appendChild(metaRow);
+
+        const photosGrid = document.createElement('div');
+        photosGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3';
+
+        const angles = [
+          { key: 'front', label: 'Front' },
+          { key: 'back', label: 'Back' },
+          { key: 'side', label: 'Side' }
+        ];
+
+        angles.forEach(angle => {
+          const dataUrl = checkin.photos[angle.key] || '';
+          const slot = document.createElement('div');
+          slot.className = 'rounded-lg border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/40 dark:bg-notion-darkBg/60 p-2.5 space-y-2';
+          slot.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-notion-text dark:text-white">${angle.label}</span>
+              ${dataUrl ? `<button type="button" data-remove-angle="${angle.key}" class="text-[10px] font-medium text-rose-600 dark:text-rose-400 hover:underline">Remove</button>` : '<span class="text-[10px] text-notion-muted dark:text-notion-darkMuted">Empty</span>'}
+            </div>
+            <div class="aspect-[3/4] w-full rounded border border-dashed border-notion-border dark:border-notion-darkBorder bg-notion-bg dark:bg-notion-darkSubtle flex items-center justify-center overflow-hidden relative">
+              ${dataUrl
+                ? `<img src="${dataUrl}" alt="Week ${week.weekNum} ${angle.label}" class="w-full h-full object-cover" />`
+                : `<span class="text-[11px] text-notion-muted dark:text-notion-darkMuted px-2 text-center">Upload ${angle.label} photo</span>`
+              }
+            </div>
+            <input type="file" accept="image/*" class="block w-full text-[11px] text-notion-muted dark:text-notion-darkMuted file:mr-2 file:py-1 file:px-2 file:rounded file:border file:border-notion-border file:text-[11px] file:font-medium file:bg-notion-bg file:text-notion-text hover:file:bg-stone-100 cursor-pointer" />
+          `;
+
+          const fileInput = slot.querySelector('input[type="file"]');
+          fileInput.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+              const compressed = await compressImageFile(file);
+              checkin.photos[angle.key] = compressed;
+              saveCheckins();
+              renderWeeklyCheckins();
+              showToast(`Week ${week.weekNum} ${angle.label} photo saved`);
+            } catch (err) {
+              showToast('Could not process image');
+            }
+          });
+
+          const removeBtn = slot.querySelector(`[data-remove-angle="${angle.key}"]`);
+          if (removeBtn) {
+            removeBtn.addEventListener('click', () => {
+              checkin.photos[angle.key] = '';
+              saveCheckins();
+              renderWeeklyCheckins();
+              showToast(`Week ${week.weekNum} ${angle.label} photo removed`);
+            });
+          }
+
+          photosGrid.appendChild(slot);
+        });
+
+        body.appendChild(photosGrid);
+
+        const waistInput = metaRow.querySelector('.waist-input');
+        const waistUnit = metaRow.querySelector('.waist-unit');
+        const waistNotes = metaRow.querySelector('.waist-notes');
+
+        const syncWaistMeta = () => {
+          checkin.waist = waistInput.value;
+          checkin.waistUnit = waistUnit.value;
+          checkin.notes = waistNotes.value;
+          saveCheckins();
+          updateWaistTrendSummary();
+        };
+
+        waistInput.addEventListener('input', syncWaistMeta);
+        waistUnit.addEventListener('change', syncWaistMeta);
+        waistNotes.addEventListener('input', syncWaistMeta);
+
+        details.appendChild(body);
+        container.appendChild(details);
+      });
+    }
+
+    function renderDayView(iso) {
+      const dateObj = ALL_DATE_MAP[iso];
+      if (!dateObj) return;
+      const tpl = WORKOUT_TEMPLATES[dateObj.dayOfWeek];
+      const entry = getDateEntry(iso);
+
+      document.getElementById('dayBadgeLabel').textContent = dateObj.dayName;
+      document.getElementById('dayBadgeToday').classList.toggle('hidden', iso !== TODAY_ISO);
+
+      const specialTag = getSpecialTagForDay(dateObj.dayOfWeek);
+      const specialBadge = document.getElementById('dayBadgeSpecial');
+      if (specialTag) {
+        specialBadge.textContent = specialTag;
+        specialBadge.classList.remove('hidden');
+      } else {
+        specialBadge.classList.add('hidden');
+      }
+
+      document.getElementById('dayPageTitle').textContent = dateObj.label;
+      const rampPhase = getWeek1RampPhase(iso);
+      const rampNote = rampPhase ? ` · Week 1 Gut Ramp (Phase ${rampPhase})` : '';
+      document.getElementById('dayPageSubtitle').textContent = `${tpl.title} · ${tpl.focus}${rampNote}`;
+
+      const idx = ALL_DATES.findIndex(d => d.iso === iso);
+      const prevBtn = document.getElementById('prevDayBtn');
+      const nextBtn = document.getElementById('nextDayBtn');
+      prevBtn.disabled = idx <= 0;
+      nextBtn.disabled = idx >= ALL_DATES.length - 1;
+      prevBtn.onclick = () => { if (idx > 0) switchView(ALL_DATES[idx - 1].iso); };
+      nextBtn.onclick = () => { if (idx < ALL_DATES.length - 1) switchView(ALL_DATES[idx + 1].iso); };
+
+      const stepsInput = document.getElementById('dailyStepsInput');
+      const orbitrekInput = document.getElementById('dailyOrbitrekInput');
+      const bwInput = document.getElementById('dailyBodyweightInput');
+      const sessionNotesInput = document.getElementById('sessionNotesInput');
+      const dietNotesInput = document.getElementById('dietNotesInput');
+      const morningMenuNote = document.getElementById('morningMenuNote');
+      const nightTiffinNote = document.getElementById('nightTiffinNote');
+
+      stepsInput.value = entry.steps;
+      orbitrekInput.value = entry.orbitrek;
+      bwInput.value = entry.bodyweight;
+      sessionNotesInput.value = entry.sessionNotes;
+      dietNotesInput.value = entry.dietNotes;
+      morningMenuNote.value = entry.morningMenu;
+      nightTiffinNote.value = entry.nightTiffin;
+
+      stepsInput.oninput = (e) => { entry.steps = e.target.value; saveStore(); };
+      orbitrekInput.oninput = (e) => { entry.orbitrek = e.target.value; saveStore(); };
+      bwInput.oninput = (e) => { entry.bodyweight = e.target.value; saveStore(); };
+      sessionNotesInput.oninput = (e) => { entry.sessionNotes = e.target.value; saveStore(); };
+      dietNotesInput.oninput = (e) => { entry.dietNotes = e.target.value; saveStore(); };
+      morningMenuNote.oninput = (e) => { entry.morningMenu = e.target.value; saveStore(); };
+      nightTiffinNote.oninput = (e) => { entry.nightTiffin = e.target.value; saveStore(); };
+
+      const tbody = document.getElementById('dayExerciseTableBody');
+      tbody.innerHTML = '';
+
+      tpl.exercises.forEach((ex, exIdx) => {
+        if (!entry.exercises[exIdx]) {
+          entry.exercises[exIdx] = { weight: '', completed: '', done: false };
+        }
+        const exState = entry.exercises[exIdx];
+        const tr = document.createElement('tr');
+        tr.className = exState.done ? 'bg-notion-subtle/60 dark:bg-zinc-800/30' : '';
+
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-medium ${exState.done ? 'line-through text-notion-muted dark:text-notion-darkMuted' : 'text-notion-text dark:text-white'}">${ex.name}</td>
+          <td class="px-3 py-3 text-xs text-notion-muted dark:text-notion-darkMuted tabular-nums">${ex.target}</td>
+          <td class="px-3 py-3">
+            <input type="text" value="${String(exState.weight || '').replace(/"/g, '&quot;')}" placeholder="kg" class="w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+          </td>
+          <td class="px-3 py-3">
+            <input type="text" value="${String(exState.completed || '').replace(/"/g, '&quot;')}" placeholder="e.g. 4x6, 6, 5" class="w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+          </td>
+          <td class="px-4 py-3 text-center">
+            <input type="checkbox" class="notion-checkbox" ${exState.done ? 'checked' : ''} />
+          </td>
+        `;
+
+        const inputs = tr.querySelectorAll('input[type="text"]');
+        const cb = tr.querySelector('input[type="checkbox"]');
+        inputs[0].addEventListener('input', (e) => { exState.weight = e.target.value; saveStore(); });
+        inputs[1].addEventListener('input', (e) => { exState.completed = e.target.value; saveStore(); });
+        cb.addEventListener('change', (e) => {
+          exState.done = e.target.checked;
+          saveStore();
+          renderDayView(iso);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      entry.customExercises.forEach((cEx, cIdx) => {
+        const tr = document.createElement('tr');
+        tr.className = cEx.done ? 'bg-notion-subtle/60 dark:bg-zinc-800/30' : '';
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-medium ${cEx.done ? 'line-through text-notion-muted dark:text-notion-darkMuted' : 'text-notion-text dark:text-white'}">
+            ${String(cEx.name || '').replace(/</g, '&lt;')}
+            <span class="ml-1.5 text-[10px] font-medium px-1.5 py-0.5 rounded bg-notion-subtle dark:bg-zinc-800 text-notion-muted border border-notion-border dark:border-notion-darkBorder">Custom</span>
+          </td>
+          <td class="px-3 py-3 text-xs text-notion-muted dark:text-notion-darkMuted tabular-nums">${String(cEx.target || '-').replace(/</g, '&lt;')}</td>
+          <td class="px-3 py-3">
+            <input type="text" value="${String(cEx.weight || '').replace(/"/g, '&quot;')}" placeholder="kg" class="w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+          </td>
+          <td class="px-3 py-3">
+            <input type="text" value="${String(cEx.completed || '').replace(/"/g, '&quot;')}" placeholder="e.g. 3x12" class="w-full px-2.5 py-1.5 text-xs rounded border border-notion-border dark:border-notion-darkBorder bg-notion-subtle/50 dark:bg-notion-darkBg focus:outline-none focus:ring-2 focus:ring-blue-500/40 tabular-nums" />
+          </td>
+          <td class="px-4 py-3 text-center">
+            <div class="inline-flex items-center gap-1.5">
+              <input type="checkbox" class="notion-checkbox" ${cEx.done ? 'checked' : ''} />
+              <button type="button" class="text-[10px] font-medium px-1.5 py-0.5 rounded border border-notion-border dark:border-notion-darkBorder text-notion-muted hover:text-rose-600 dark:hover:text-rose-400 transition">Remove</button>
+            </div>
+          </td>
+        `;
+        const inputs = tr.querySelectorAll('input[type="text"]');
+        const cb = tr.querySelector('input[type="checkbox"]');
+        const removeBtn = tr.querySelector('button');
+        inputs[0].addEventListener('input', (e) => { cEx.weight = e.target.value; saveStore(); });
+        inputs[1].addEventListener('input', (e) => { cEx.completed = e.target.value; saveStore(); });
+        cb.addEventListener('change', (e) => {
+          cEx.done = e.target.checked;
+          saveStore();
+          renderDayView(iso);
+        });
+        removeBtn.addEventListener('click', () => {
+          entry.customExercises.splice(cIdx, 1);
+          saveStore();
+          renderDayView(iso);
+          showToast('Custom workout removed');
+        });
+        tbody.appendChild(tr);
+      });
+
+      const toggleAddWorkoutBtn = document.getElementById('toggleAddWorkoutBtn');
+      const addWorkoutForm = document.getElementById('addWorkoutForm');
+      const cancelAddWorkoutBtn = document.getElementById('cancelAddWorkoutBtn');
+
+      toggleAddWorkoutBtn.onclick = () => {
+        addWorkoutForm.classList.toggle('hidden');
+        if (!addWorkoutForm.classList.contains('hidden')) {
+          document.getElementById('customExName').focus();
+        }
+      };
+      cancelAddWorkoutBtn.onclick = () => {
+        addWorkoutForm.reset();
+        addWorkoutForm.classList.add('hidden');
+      };
+      addWorkoutForm.onsubmit = (e) => {
+        e.preventDefault();
+        const name = document.getElementById('customExName').value.trim();
+        if (!name) return;
+        const target = document.getElementById('customExTarget').value.trim();
+        const weight = document.getElementById('customExWeight').value.trim();
+        entry.customExercises.push({ name, target, weight, completed: '', done: false });
+        saveStore();
+        addWorkoutForm.reset();
+        addWorkoutForm.classList.add('hidden');
+        renderDayView(iso);
+        showToast('Workout added');
+      };
+
+      const dietSections = getDietSectionsForDay(dateObj.dayOfWeek, iso);
+      renderDietSection('dietPreworkoutList', dietSections.preworkout, iso, 'preworkout');
+      renderDietSection('dietMorningList', dietSections.morning, iso, 'morning');
+      renderDietSection('dietAfternoonList', dietSections.afternoon, iso, 'afternoon');
+      renderDietSection('dietNightList', dietSections.night, iso, 'night');
+      renderDietSection('dietExtraList', [], iso, 'extra');
+      renderDietSection('dietRulesList', dietSections.rules, iso, null);
+
+      document.querySelectorAll('.add-food-form').forEach(form => {
+        const mealKey = form.getAttribute('data-meal');
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const nameInput = form.querySelector('input[name="foodName"]');
+          const gramsInput = form.querySelector('input[name="foodGrams"]');
+          const kcalPer100Input = form.querySelector('input[name="foodKcalPer100"]');
+          const name = nameInput.value.trim();
+          if (!name) return;
+          const grams = gramsInput && gramsInput.value !== '' ? Number(gramsInput.value) : 0;
+          const kcalPer100 = kcalPer100Input && kcalPer100Input.value !== '' ? Number(kcalPer100Input.value) : 0;
+          const kcal = grams > 0 && kcalPer100 > 0 ? Math.round((grams * kcalPer100) / 100) : 0;
+          entry.customFoods[mealKey].push({ name, grams, kcalPer100, kcal, done: true });
+          saveStore();
+          form.reset();
+          const listIdMap = {
+            preworkout: 'dietPreworkoutList',
+            morning: 'dietMorningList',
+            afternoon: 'dietAfternoonList',
+            night: 'dietNightList',
+            extra: 'dietExtraList'
+          };
+          const baseItems = mealKey === 'extra' ? [] : dietSections[mealKey];
+          renderDietSection(listIdMap[mealKey], baseItems, iso, mealKey);
+          updateDayDietProgress(iso);
+          showToast(kcal > 0 ? `Added ${name} (${kcal} kcal)` : `Added to ${mealKey}`);
+        };
+      });
+
+      updateDayWorkoutProgress(iso);
+      updateDayDietProgress(iso);
+
+      document.getElementById('resetDayBtn').onclick = () => {
+        openConfirmModal(
+          'Reset This Day',
+          `Clear all logged weights, reps, checkboxes, and notes for ${dateObj.label}?`,
+          () => {
+            delete store[iso];
+            saveStore();
+            renderDayView(iso);
+            showToast('Day reset');
+          }
+        );
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStore();
+
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      applyTheme(savedTheme === 'dark');
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = !document.documentElement.classList.contains('dark');
+        applyTheme(isDark);
+        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      });
+
+      document.getElementById('brandCalendarBtn').addEventListener('click', () => switchView('calendar'));
+      document.getElementById('backToCalendarBtn').addEventListener('click', () => switchView('calendar'));
+      document.getElementById('tabCalendarGridBtn').addEventListener('click', () => setCalendarSubView('grid'));
+      document.getElementById('tabQuickSheetBtn').addEventListener('click', () => setCalendarSubView('sheet'));
+
+      document.getElementById('copySheetTsvBtn').addEventListener('click', () => {
+        const header = ['Date', 'Day', 'Split', 'Steps', 'Orbitrek_Min', 'Weight_kg', 'Logged_kcal', 'Notes'].join('\t');
+        const lines = buildSheetRows().map(r => [r.iso, r.day, r.split, r.steps, r.orbitrek, r.weight, r.kcal, r.notes].join('\t'));
+        const tsv = [header, ...lines].join('\n');
+        const ta = document.createElement('textarea');
+        ta.value = tsv;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied for Excel');
+      });
+
+      document.getElementById('exportSheetCsvBtn').addEventListener('click', () => {
+        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const header = ['Date', 'Day', 'Split', 'Steps', 'Orbitrek_Min', 'Weight_kg', 'Logged_kcal', 'Notes'].map(esc).join(',');
+        const lines = buildSheetRows().map(r => [r.iso, r.day, r.split, r.steps, r.orbitrek, r.weight, r.kcal, r.notes].map(esc).join(','));
+        const blob = new Blob([[header, ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'recomp-tracker-short-term.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported CSV');
+      });
+
+      document.querySelectorAll('.month-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMonthFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.month-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-notion-bg', active);
+            b.classList.toggle('dark:bg-notion-darkBg', active);
+            b.classList.toggle('text-notion-text', active);
+            b.classList.toggle('dark:text-white', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-notion-muted', !active);
+            b.classList.toggle('dark:text-notion-darkMuted', !active);
+          });
+          renderCalendarView();
+        });
+      });
+
+      document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+        openConfirmModal(
+          'Clear All Saved Data',
+          'This will permanently delete all workouts, diet logs, waist measurements, and progress photos from this browser.',
+          () => {
+            store = {};
+            weeklyCheckins = {};
+            saveStore();
+            saveCheckins();
+            if (activeView === 'calendar') {
+              renderCalendarView();
+            } else {
+              renderDayView(activeView);
+            }
+            showToast('All saved data cleared');
+          }
+        );
+      });
+
+      document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmModal);
+      document.getElementById('confirmActionBtn').addEventListener('click', () => {
+        if (typeof pendingConfirmAction === 'function') {
+          pendingConfirmAction();
+        }
+        closeConfirmModal();
+      });
+      document.getElementById('confirmModal').addEventListener('click', (e) => {
+        if (e.target.id === 'confirmModal') closeConfirmModal();
+      });
+
+      renderCalendarView();
+    });
+  </script>
+</body>
+</html>
